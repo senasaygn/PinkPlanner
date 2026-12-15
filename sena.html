@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnteraktif Pembe Ajandam ✨ - PinkPlanner Studio</title>
+    <!-- Google Fontlar -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS STİLLERİ -->
+    <style>
+        :root {
+            --pink-bg: #fff0f5;
+            --pink-soft: #ffb6c1;
+            --pink-main: #ff69b4;
+            --pink-dark: #db7093;
+            --pink-deep: #c71585;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            color: #4a3b42;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* GİRİŞ EKRANI - ESTETİK YILDIZLI & IŞILTILI ATMOSFER */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.45) 0%, transparent 32%),
+                radial-gradient(circle at 82% 28%, rgba(255, 182, 193, 0.55) 0%, transparent 38%),
+                radial-gradient(circle at 50% 85%, rgba(199, 21, 133, 0.28) 0%, transparent 45%),
+                linear-gradient(135deg, #ffe4ef 0%, #ffc2dc 42%, #e8b7f5 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            color: var(--white);
+            text-align: center;
+            overflow: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s;
+        }
+
+        .welcome-starfield {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2.5px 2.5px at 28% 72%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1.8px 1.8px at 46% 30%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(3px 3px at 68% 16%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2px 2px at 78% 64%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(2.5px 2.5px at 90% 42%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(1.8px 1.8px at 22% 88%, rgba(199, 21, 133, 0.35), transparent),
+                radial-gradient(2.2px 2.2px at 86% 84%, rgba(199, 21, 133, 0.35), transparent);
+            background-size: 260px 260px;
+            animation: starDrift 22s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes starDrift {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-18px, -12px) scale(1.03);
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(28px);
+            pointer-events: none;
+            animation: orbPulse 6s ease-in-out infinite alternate;
+        }
+
+        .glow-orb.orb-1 {
+            width: 240px;
+            height: 240px;
+            top: 8%;
+            left: 12%;
+            background: rgba(255, 105, 180, 0.35);
+        }
+
+        .glow-orb.orb-2 {
+            width: 300px;
+            height: 300px;
+            bottom: 8%;
+            right: 10%;
+            background: rgba(186, 147, 216, 0.38);
+            animation-delay: 2s;
+        }
+
+        @keyframes orbPulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        .welcome-content {
+            background: rgba(255, 255, 255, 0.86);
+            padding: 35px;
+            border-radius: 35px;
+            backdrop-filter: blur(18px);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 22px 50px rgba(199, 21, 133, 0.25), inset 0 0 25px rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 10;
+            max-width: 480px;
+            width: 90%;
+            animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition: transform 0.2s ease-out;
+        }
+
+        .welcome-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff85c0, #c71585);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(199, 21, 133, 0.25);
+        }
+
+        .welcome-title {
+            font-family: 'Fredoka', cursive;
+            font-size: 40px;
+            margin-bottom: 8px;
+            color: var(--pink-deep);
+        }
+
+        .welcome-subtitle {
+            font-size: 15px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #6a4c59;
+            min-height: 22px;
+        }
+
+        .mode-select-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .mode-btn {
+            flex: 1;
+            background: var(--pink-bg);
+            border: 2px solid var(--pink-soft);
+            padding: 10px 4px;
+            border-radius: 12px;
+            color: var(--pink-deep);
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .mode-btn.active-mode,
+        .mode-btn:hover {
+            background: var(--pink-main);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .sparkle-particle {
+            position: absolute;
+            font-size: 28px;
+            animation: sparkleFloat 6s infinite ease-in-out;
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .click-burst {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            z-index: 2500;
+            animation: burstPop 0.8s ease-out forwards;
+        }
+
+        @keyframes burstPop {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -60px))) scale(1.25) rotate(140deg);
+            }
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateY(50vh) rotate(180deg);
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.4);
+            }
+
+            70% {
+                transform: scale(1.03);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* HEADER & ÜST MENÜ */
+        header {
+            width: 100%;
+            background: linear-gradient(135deg, var(--pink-soft), var(--pink-main));
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(219, 112, 147, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.5s ease;
+        }
+
+        .logo {
+            font-family: 'Fredoka', cursive;
+            color: var(--white);
+            font-size: 24px;
+        }
+
+        .floating-top-menu {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.35);
+            padding: 5px 12px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            animation: floatMenu 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatMenu {
+            0% {
+                transform: translateY(0px);
+            }
+
+            100% {
+                transform: translateY(-3px);
+            }
+        }
+
+        .top-menu-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .top-menu-btn:hover,
+        .top-menu-btn.active-top-menu {
+            background: white;
+            color: var(--pink-deep);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-menu button {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+        .nav-menu button:hover {
+            background: var(--white);
+            color: var(--pink-deep);
+        }
+
+        .step-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 25px auto;
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .step-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* GİRİŞ KARTI */
+        .auth-card {
+            background: white;
+            border: 3px solid var(--pink-soft);
+            border-radius: 25px;
+            padding: 35px;
+            max-width: 420px;
+            margin: 40px auto;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+        }
+
+        .auth-card h2 {
+            font-family: 'Fredoka', cursive;
+            color: var(--pink-deep);
+            margin-bottom: 15px;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 2px solid var(--pink-soft);
+            border-radius: 12px;
+            outline: none;
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+            color: var(--white);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(219, 112, 147, 0.4);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-pink:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(199, 21, 133, 0.45);
+        }
+
+        .btn-pink:active {
+            transform: scale(0.97);
+        }
+
+        /* KAPAK SEÇİM IZGARASI */
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .select-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .select-card:hover,
+        .select-card.active-cover {
+            border-color: var(--pink-main);
+            transform: translateY(-6px);
+        }
+
+        .cover-preview {
+            height: 160px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: 'Fredoka', cursive;
+            font-size: 18px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* EDİTÖR WORKSPACE & CANLI SOL MENÜ ANİMASYONLARI */
+        .editor-workspace {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 25px;
+        }
+
+        @keyframes panelSlideBounce {
+            0% {
+                opacity: 0;
+                transform: translateX(-32px) scale(0.96);
+            }
+
+            65% {
+                opacity: 1;
+                transform: translateX(6px) scale(1.01);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes groupPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(12px) scale(0.97);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes panelGlowPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 10px 28px rgba(255, 105, 180, 0.18), 0 0 0 0 rgba(255, 105, 180, 0.25);
+            }
+
+            50% {
+                box-shadow: 0 14px 34px rgba(199, 21, 133, 0.28), 0 0 18px 2px rgba(255, 105, 180, 0.22);
+            }
+        }
+
+        .control-panel {
+            background: linear-gradient(180deg, #ffffff 0%, #fff7fb 100%);
+            padding: 20px;
+            border-radius: 24px;
+            border: 2px solid var(--pink-soft);
+            max-height: 820px;
+            overflow-y: auto;
+            animation: panelSlideBounce 0.65s cubic-bezier(0.22, 1, 0.36, 1) both, panelGlowPulse 4s ease-in-out 0.7s infinite;
+        }
+
+        .control-panel.panel-replay {
+            animation: none;
+        }
+
+        .control-group {
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            border-radius: 16px;
+            background: rgba(255, 240, 245, 0.55);
+            border: 1px solid rgba(255, 182, 193, 0.55);
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+            animation: groupPopIn 0.45s ease both;
+        }
+
+        .control-group:nth-child(1) {
+            animation-delay: 0.06s;
+        }
+
+        .control-group:nth-child(2) {
+            animation-delay: 0.12s;
+        }
+
+        .control-group:nth-child(3) {
+            animation-delay: 0.18s;
+        }
+
+        .control-group:nth-child(4) {
+            animation-delay: 0.24s;
+        }
+
+        .control-group:nth-child(5) {
+            animation-delay: 0.30s;
+        }
+
+        .control-group:nth-child(6) {
+            animation-delay: 0.36s;
+        }
+
+        .control-group:nth-child(7) {
+            animation-delay: 0.42s;
+        }
+
+        .control-group:nth-child(8) {
+            animation-delay: 0.48s;
+        }
+
+        .control-group:nth-child(9) {
+            animation-delay: 0.54s;
+        }
+
+        .control-group:nth-child(10) {
+            animation-delay: 0.60s;
+        }
+
+        .control-group:hover {
+            transform: translateX(4px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 16px rgba(255, 105, 180, 0.16);
+        }
+
+        .control-group h4 {
+            color: var(--pink-deep);
+            margin-bottom: 8px;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        select,
+        input[type="color"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 10px;
+            border: 2px solid var(--pink-soft);
+            outline: none;
+            margin-bottom: 5px;
+            background: #fff;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        select:focus,
+        input[type="color"]:focus {
+            border-color: var(--pink-main);
+        }
+
+        .pen-mode-btns {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pen-mode-btns button {
+            flex: 1 1 45%;
+            padding: 6px 8px;
+            font-size: 11px;
+            border-radius: 10px;
+            border: 1.5px solid var(--pink-soft);
+            background: #fff;
+            color: var(--pink-deep);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.22s ease;
+        }
+
+        .pen-mode-btns button:hover {
+            transform: translateY(-2px);
+            border-color: var(--pink-main);
+        }
+
+        .pen-mode-btns button.active {
+            background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 3px 10px rgba(199, 21, 133, 0.3);
+        }
+
+        .draw-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #6a4c59;
+        }
+
+        .draw-toolbar input[type="range"] {
+            flex: 1;
+            accent-color: var(--pink-main);
+            cursor: pointer;
+        }
+
+        .clear-draw-btn {
+            background: #ffe4ef;
+            color: var(--pink-deep);
+            border: 1px solid var(--pink-soft);
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .clear-draw-btn:hover {
+            background: var(--pink-main);
+            color: #fff;
+        }
+
+        .paper-color-picker,
+        .post-it-color-picker {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .paper-color-dot,
+        .post-it-dot {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ddd;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .paper-color-dot:hover,
+        .post-it-dot:hover {
+            transform: scale(1.2) rotate(8deg);
+        }
+
+        .sticker-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .sticker-btns button {
+            background: #fff;
+            border: 1.5px solid var(--pink-soft);
+            font-size: 18px;
+            padding: 4px 6px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+        }
+
+        .sticker-btns button:hover {
+            transform: scale(1.22) rotate(-8deg);
+            background: #fff0f5;
+        }
+
+        /* EKRAN MODLARI GÖRÜNÜMLERİ (FARKLI TASARIMLAR) */
+
+        /* 1. 📖 AJANDA MODU (SPİRAL DEFTER) */
+        .diary-paper-wrapper {
+            position: relative;
+            padding-left: 25px;
+            transition: all 0.5s ease;
+        }
+
+        .spiral-binding {
+            position: absolute;
+            left: 5px;
+            top: 20px;
+            bottom: 20px;
+            width: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            z-index: 20;
+        }
+
+        .spiral-ring {
+            width: 22px;
+            height: 10px;
+            background: linear-gradient(to right, #ccc, #fff, #aaa);
+            border-radius: 5px;
+        }
+
+        .diary-paper {
+            border-radius: 15px;
+            padding: 30px 30px 30px 40px;
+            min-height: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            border-left: 4px solid #ffb6c1;
+            background-color: #ffffff;
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        #drawCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        #drawCanvas.drawing-active {
+            pointer-events: auto;
+            cursor: crosshair;
+        }
+
+        /* 2. 📝 NOT DEFTERİ MODU (MANTAR PANO & AHŞAP ÇERÇEVE) */
+        body.mode-not {
+            background-color: #f7edd0 !important;
+        }
+
+        body.mode-not header {
+            background: linear-gradient(135deg, #c68b59, #8b5a2b) !important;
+        }
+
+        body.mode-not .diary-paper-wrapper {
+            padding-left: 0 !important;
+        }
+
+        body.mode-not .spiral-binding {
+            display: none !important;
+        }
+
+        body.mode-not .diary-paper {
+            background-color: #d8a773 !important;
+            background-image: radial-gradient(#a36c3c 1.8px, transparent 1.8px) !important;
+            background-size: 18px 18px !important;
+            border: 12px solid #794c23 !important;
+            border-radius: 20px !important;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4), 0 15px 35px rgba(0, 0, 0, 0.25) !important;
+            padding: 30px !important;
+        }
+
+        body.mode-not .diary-title-input {
+            background: #fffb91 !important;
+            padding: 12px 18px !important;
+            border-radius: 12px !important;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15) !important;
+            color: #4a3b00 !important;
+            font-family: 'Fredoka', cursive !important;
+            border: none !important;
+        }
+
+        body.mode-not .diary-textarea {
+            background: #ffffff !important;
+            border-radius: 15px !important;
+            padding: 20px !important;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+            margin-top: 15px !important;
+            color: #333 !important;
+            font-family: 'Quicksand', sans-serif !important;
+        }
+
+        /* 3. 💌 GÜNLÜK MODU (LAVANTA MEKTUP & MÜHÜR DOKUSU) */
+        body.mode-gunluk {
+            background-color: #f4eef9 !important;
+        }
+
+        body.mode-gunluk header {
+            background: linear-gradient(135deg, #ba93d8, #6a0dad) !important;
+        }
+
+        body.mode-gunluk .diary-paper-wrapper {
+            padding-left: 0 !important;
+        }
+
+        body.mode-gunluk .spiral-binding {
+            display: none !important;
+        }
+
+        body.mode-gunluk .diary-paper {
+            background-color: #f7f0fa !important;
+            border: 3px double #bda0d8 !important;
+            border-radius: 25px !important;
+            box-shadow: 0 15px 40px rgba(106, 13, 173, 0.18) !important;
+            padding: 35px !important;
+        }
+
+        body.mode-gunluk .diary-title-input {
+            color: #5c099b !important;
+            font-family: 'Dancing Script', cursive !important;
+            font-size: 38px !important;
+            border-bottom: 2px dashed #c8a2c8 !important;
+        }
+
+        body.mode-gunluk .diary-textarea {
+            font-family: 'Dancing Script', cursive !important;
+            font-size: 28px !important;
+            line-height: 32px !important;
+            color: #3b0066 !important;
+        }
+
+        /* SAYFA PATTERNLERİ */
+        .pattern-ruled {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+            background-size: 100% 28px;
+        }
+
+        .pattern-dotted {
+            background-image: radial-gradient(#ffb6c1 1.4px, transparent 1.4px);
+            background-size: 20px 20px;
+        }
+
+        .pattern-grid {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .pattern-heart {
+            background-image: radial-gradient(#ff69b4 1.8px, transparent 1.8px);
+            background-size: 25px 25px;
+        }
+
+        .pattern-blank {
+            background-image: none !important;
+        }
+
+        .paper-header-tools {
+            position: relative;
+            z-index: 12;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed var(--pink-soft);
+            padding-bottom: 10px;
+        }
+
+        #liveDateTime {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--pink-deep);
+            background: rgba(255, 182, 193, 0.3);
+            padding: 6px 14px;
+            border-radius: 12px;
+        }
+
+        .diary-title-input {
+            position: relative;
+            z-index: 12;
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            color: var(--pink-deep);
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .diary-textarea {
+            position: relative;
+            z-index: 12;
+            width: 100%;
+            min-height: 340px;
+            border: none;
+            background: transparent;
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            line-height: 28px;
+            outline: none;
+            resize: vertical;
+        }
+
+        .diary-textarea.highlighter-text {
+            background-color: rgba(255, 247, 64, 0.35) !important;
+            border-radius: 10px;
+            padding: 6px 10px;
+        }
+
+        /* SÜRÜKLENEBİLİR ÖĞELER */
+        .post-it-note {
+            padding: 12px;
+            width: 160px;
+            min-height: 110px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            font-family: 'Caveat', cursive;
+            font-size: 18px;
+            position: absolute;
+            cursor: grab;
+            z-index: 15;
+            border-radius: 0 0 10px 0;
+            border-top: 12px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .draggable-sticker {
+            position: absolute;
+            font-size: 36px;
+            cursor: grab;
+            z-index: 14;
+        }
+
+        .polaroid-frame {
+            background: white;
+            padding: 8px 8px 20px 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            max-width: 150px;
+            position: absolute;
+            cursor: grab;
+            z-index: 12;
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .post-it-note:hover .remove-btn,
+        .draggable-sticker:hover .remove-btn,
+        .polaroid-frame:hover .remove-btn {
+            display: block;
+        }
+
+        /* KAYITLI SAYFALAR VİTRİN LİSTESİ */
+        .entries-list {
+            margin-top: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .entry-item-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 2px solid var(--pink-soft);
+            border-radius: 12px;
+            padding: 6px 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .entry-item-card:hover {
+            transform: translateX(4px);
+            border-color: var(--pink-main);
+        }
+
+        .entry-cover-thumb {
+            width: 35px;
+            height: 45px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+
+        .entry-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .entry-info-title {
+            font-weight: bold;
+            font-size: 12px;
+            color: var(--pink-deep);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .entry-info-meta {
+            font-size: 10px;
+            color: #777;
+        }
+
+        .entry-delete-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 3px 6px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        /* YENİ DEĞİŞİK ÖZELLİKLER */
+        .soundboard-box {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .sound-btn {
+            flex: 1;
+            padding: 5px;
+            font-size: 11px;
+            border-radius: 8px;
+            border: 1px solid var(--pink-soft);
+            background: #fff;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .sound-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .sound-btn.playing {
+            background: #3cb371;
+            color: white;
+        }
+
+        /* ===== PINKPLANNER YENİ HEADER ===== */
+        #mainHeader {
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-extra {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-search {
+            border: 2px solid white;
+            border-radius: 25px;
+            padding: 9px 15px;
+            width: 170px;
+            outline: none;
+        }
+
+        .header-profile {
+            background: white;
+            color: #c71585;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* ===== ÜÇ NAVİGATOR ===== */
+        .navigator-switch {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px auto;
+            flex-wrap: wrap;
+        }
+
+        .navigator-switch button,
+        .gallery-templates button {
+            border: 2px solid #ffb6c1;
+            background: white;
+            color: #c71585;
+            padding: 10px 17px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .navigator-switch button.active,
+        .gallery-templates button.active {
+            background: #ff69b4;
+            color: white;
+        }
+
+        /* Yatay navigator */
+        .nav-horizontal {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .nav-horizontal button {
+            border: none;
+            background: #fff0f5;
+            color: #c71585;
+            padding: 12px 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Dikey navigator */
+        .nav-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 190px;
+            padding: 15px;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .nav-vertical button {
+            border: none;
+            padding: 14px;
+            background: #fff0f5;
+            color: #c71585;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        /* Alt navigator */
+        .nav-bottom {
+            position: sticky;
+            bottom: 12px;
+            z-index: 150;
+            display: flex;
+            justify-content: space-around;
+            gap: 5px;
+            padding: 12px;
+            background: rgba(255, 255, 255, .95);
+            border: 2px solid #ffb6c1;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px #db709355;
+        }
+
+        .nav-bottom button {
+            border: none;
+            background: transparent;
+            color: #c71585;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ===== MEGA MENÜLER ===== */
+        .mega-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 3%;
+            width: 94%;
+            z-index: 500;
+            background: white;
+            border: 2px solid #ffb6c1;
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: 0 12px 30px #c7158530;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .mega-menu.show {
+            display: grid;
+            animation: fadeIn .3s ease;
+        }
+
+        .mega-card {
+            background: #fff0f5;
+            padding: 20px;
+            border-radius: 17px;
+            cursor: pointer;
+            transition: .3s;
+            color: #c71585;
+        }
+
+        .mega-card:hover {
+            transform: translateY(-5px);
+            background: #ffe0ed;
+        }
+
+        .mega-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .mega-card p {
+            font-size: 12px;
+        }
+
+        /* ===== GALERİ ===== */
+        .gallery-section {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+            background: white;
+            border: 2px solid #ffb6c1;
+            border-radius: 25px;
+            padding: 22px;
+            box-shadow: 0 8px 25px #ff69b420;
+        }
+
+        .gallery-section h2 {
+            text-align: center;
+            color: #c71585;
+            margin-bottom: 20px;
+        }
+
+        .gallery-templates {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #fff0f5;
+            aspect-ratio: 16 / 9;
+        }
+
+        .gallery-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity .8s, transform .8s;
+        }
+
+        .gallery-slider img.active {
+            opacity: 1;
+        }
+
+        /* Üç farklı fotoğraf efekti */
+        .effect-fade img.active {
+            transform: scale(1);
+        }
+
+        .effect-zoom img.active {
+            animation: galleryZoom 5s ease-in-out;
+        }
+
+        @keyframes galleryZoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.18);
+            }
+        }
+
+        .effect-polaroid img {
+            padding: 15px 15px 35px;
+            background: white;
+            object-fit: cover;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .gallery-controls button {
+            background: linear-gradient(135deg, #ff69b4, #c71585);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .gallery-thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-thumbnails img {
+            width: 75px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .gallery-thumbnails img.selected {
+            border-color: #ff69b4;
+        }
+
+        @media(max-width:750px) {
+            #mainHeader {
+                justify-content: center;
+            }
+
+            .mega-menu {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-vertical {
+                width: 100%;
+            }
+
+            .header-search {
+                width: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- GİRİŞ EKRANI -->
+    <div id="welcome-screen">
+        <div class="welcome-starfield"></div>
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+
+        <div class="welcome-content" id="welcomeCard">
+            <div class="welcome-badge">✦ YILDIZLI & PEMBE STÜDYO ✦</div>
+            <h1 class="welcome-title">PinkPlanner Studio ✨</h1>
+            <p class="welcome-subtitle" id="welcomeSubtitle">Hayallerini, Notlarını ve Anılarını Tasarla ⭐</p>
+
+            <div class="mode-select-box">
+                <button class="mode-btn active-mode" onclick="setAppMode('ajanda', this)">📖 Ajandam</button>
+                <button class="mode-btn" onclick="setAppMode('not', this)">📝 Not Defteri</button>
+                <button class="mode-btn" onclick="setAppMode('gunluk', this)">💌 Günlük</button>
+            </div>
+
+            <input type="text" id="welcomeUsername" placeholder="Adınızı giriniz..."
+                style="padding: 12px 20px; border-radius: 20px; border: 2px solid var(--pink-soft); outline: none; width: 100%; font-size: 15px; text-align: center; margin-bottom: 15px;">
+
+            <button class="btn-pink" style="width: 100%;" onclick="startAppWithAuth()">Stüdyoya Giriş Yap ✨</button>
+        </div>
+
+        <span class="sparkle-particle" style="left: 10%; animation-delay: 0s;">⭐</span>
+        <span class="sparkle-particle" style="left: 30%; animation-delay: 1.5s;">✦</span>
+        <span class="sparkle-particle" style="left: 60%; animation-delay: 0.7s;">✨</span>
+        <span class="sparkle-particle" style="left: 85%; animation-delay: 2s;">💖</span>
+    </div>
+
+    <!-- HEADER & HAREKETLİ MENÜ -->
+    <header id="mainHeader">
+        <div class="logo" id="headerLogo">🌸 PinkPlanner Studio</div>
+
+        <div class="floating-top-menu">
+            <button class="top-menu-btn active-top-menu" id="menuAjanda" onclick="switchModeFromTop('ajanda')">📖
+                Ajanda</button>
+            <button class="top-menu-btn" id="menuNot" onclick="switchModeFromTop('not')">📝 Not Defteri</button>
+            <button class="top-menu-btn" id="menuGunluk" onclick="switchModeFromTop('gunluk')">💌 Günlük</button>
+        </div>
+
+        <ul class="nav-menu">
+            <li><button onclick="showStep(2)">Kapak</button></li>
+            <li><button onclick="showStep(3)">Şablon</button></li>
+            <li><button onclick="showStep(4)">Çalışma Alanı</button></li>
+        </ul>
+    </header>
+
+    <!-- ADIM 1: GİRİŞ -->
+    <div id="step-1" class="step-container">
+        <div class="auth-card">
+            <h2>Hoş Geldin! ✨</h2>
+            <p style="margin-bottom: 15px; color: #777;">Kullanıcı adını güncelle.</p>
+            <input type="text" id="username" placeholder="Kullanıcı Adın...">
+            <button class="btn-pink" onclick="updateLogin()">Bilgileri Güncelle 💕</button>
+        </div>
+    </div>
+
+    <!-- ADIM 2: KAPAK SEÇİMİ -->
+    <div id="step-2" class="step-container">
+        <h2 style="text-align: center; color: var(--pink-deep); font-family: 'Fredoka'; font-size: 28px;">Kapak Seçimi
+            📖</h2>
+        <div class="selection-grid" id="coverGrid"></div>
+    </div>
+
+    <!-- ADIM 3: ŞABLON SEÇİMİ -->
+    <div id="step-3" class="step-container">
+        <h2 style="text-align: center; color: var(--pink-deep); font-family: 'Fredoka'; font-size: 28px;">Sayfa
+            Şablonunu Seç 📝</h2>
+        <div class="selection-grid">
+            <div class="select-card" onclick="selectPattern('pattern-ruled')">
+                <div class="cover-preview pattern-ruled" style="border:1px solid #ccc; color:#555; background: #fff;">
+                    Çizgili</div>
+                <h3>Klasik Çizgili</h3>
+            </div>
+            <div class="select-card" onclick="selectPattern('pattern-dotted')">
+                <div class="cover-preview pattern-dotted" style="border:1px solid #ccc; color:#555; background: #fff;">
+                    Noktalı</div>
+                <h3>Bullet Journal</h3>
+            </div>
+            <div class="select-card" onclick="selectPattern('pattern-grid')">
+                <div class="cover-preview pattern-grid" style="border:1px solid #ccc; color:#555; background: #fff;">
+                    Kareli</div>
+                <h3>Kareli Sayfa</h3>
+            </div>
+            <div class="select-card" onclick="selectPattern('pattern-heart')">
+                <div class="cover-preview pattern-heart" style="border:1px solid #ccc; color:#555; background: #fff;">
+                    Kalpli</div>
+                <h3>Nokta Kalpli</h3>
+            </div>
+            <div class="select-card" onclick="selectPattern('pattern-blank')">
+                <div class="cover-preview pattern-blank" style="border:1px solid #ccc; color:#555; background: #fff;">
+                    Düz</div>
+                <h3>Düz Beyaz Sayfa</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADIM 4: EDİTÖR ÇALIŞMA ALANI -->
+    <div id="step-4" class="step-container active">
+        <div class="editor-workspace">
+            <div class="control-panel" id="leftControlPanel">
+                <div class="control-group">
+                    <h4>💾 Sayfa Yönetimi</h4>
+                    <button class="btn-pink" style="width:100%; margin-top:3px; background: #3cb371;"
+                        onclick="saveCurrentEntry()">💾 Sayfayı Kaydet</button>
+                    <button class="btn-pink" style="width:100%; margin-top:5px; background: #ffa500;"
+                        onclick="createNewPage()">📄 Yeni Sayfa Aç</button>
+                </div>
+
+                <!-- SÜPRİZ YENİ ÖZELLİK 1: ODALANMA AMBİYANS SESLERİ -->
+                <div class="control-group">
+                    <h4>🎶 Arka Plan Melodileri</h4>
+                    <div class="soundboard-box" style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button class="sound-btn" id="btnPiano" onclick="toggleAmbience('piano')">🎹 Sakin
+                            Piyano</button>
+                        <button class="sound-btn" id="btnLofi" onclick="toggleAmbience('lofi')">🌙 Lo-fi</button>
+                        <button class="sound-btn" id="btnHappy" onclick="toggleAmbience('happy')">✨ Neşeli
+                            Melodi</button>
+                    </div>
+                    <label for="ambienceVolume" style="display:block; font-size:12px; margin-top:10px;">🔊 Ses
+                        seviyesi</label>
+                    <input id="ambienceVolume" type="range" min="0" max="1" step="0.05" value="0.35"
+                        oninput="setAmbienceVolume(this.value)" style="width:100%;">
+                    <div id="soundStatus" role="status" style="font-size:11px; margin-top:6px; color:#777;">
+                        Ses başlatmak için bir düğmeye bas.
+                    </div>
+                </div>
+
+                <!-- SÜPRİZ YENİ ÖZELLİK 2: GÜNÜN İLHAMI -->
+                <div class="control-group">
+                    <h4>✨ Motivasyon Köşesi</h4>
+                    <button class="btn-pink"
+                        style="width:100%; background: linear-gradient(135deg, #a18cd1, #fbc2eb); font-size:12px;"
+                        onclick="getDailyQuote()">✨ Günün İlham Koyu</button>
+                </div>
+
+                <div class="control-group">
+                    <h4>📚 Kayıtlı Sayfalarım (<span id="entryCount">0</span>)</h4>
+                    <div class="entries-list" id="entriesList"></div>
+                </div>
+
+                <div class="control-group">
+                    <h4>📝 Sayfa Modeli (Şekli)</h4>
+                    <select id="patternSelect" onchange="selectPattern(this.value)">
+                        <option value="pattern-ruled">Klasik Çizgili</option>
+                        <option value="pattern-dotted">Bullet Journal (Noktalı)</option>
+                        <option value="pattern-grid">Kareli Sayfa</option>
+                        <option value="pattern-heart">Nokta Kalpli</option>
+                        <option value="pattern-blank">Düz Beyaz Sayfa</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <h4>🎨 Arka Plan Rengi</h4>
+                    <div class="paper-color-picker">
+                        <div class="paper-color-dot" style="background: #ffffff;" onclick="changePaperColor('#ffffff')">
+                        </div>
+                        <div class="paper-color-dot" style="background: #fff0f5;" onclick="changePaperColor('#fff0f5')">
+                        </div>
+                        <div class="paper-color-dot" style="background: #fffdf0;" onclick="changePaperColor('#fffdf0')">
+                        </div>
+                        <div class="paper-color-dot" style="background: #f0f8ff;" onclick="changePaperColor('#f0f8ff')">
+                        </div>
+                        <div class="paper-color-dot" style="background: #f5fffa;" onclick="changePaperColor('#f5fffa')">
+                        </div>
+                        <div class="paper-color-dot" style="background: #f3e5f5;" onclick="changePaperColor('#f3e5f5')">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h4>🔤 Yazı Tipi</h4>
+                    <select id="fontSelect" onchange="changeFont(this.value)">
+                        <option value="'Caveat', cursive">El Yazısı (Caveat)</option>
+                        <option value="'Dancing Script', cursive">Estetik (Dancing Script)</option>
+                        <option value="'Quicksand', sans-serif">Modern (Quicksand)</option>
+                        <option value="'Fredoka', cursive">Sevimli (Fredoka)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <h4>✍️ Kalem Renk & Mod</h4>
+                    <div class="pen-mode-btns">
+                        <button class="active" id="penModeNormal" onclick="setPenMode('normal', this)">Yazı</button>
+                        <button id="penModeHighlighter" onclick="setPenMode('highlighter', this)">Fosforlu</button>
+                        <button id="penModeDraw" onclick="setPenMode('draw', this)">✏️ Çizim</button>
+                        <button id="penModeEraser" onclick="setPenMode('eraser', this)">🧹 Silgi</button>
+                    </div>
+                    <input type="color" id="penColor" value="#c71585" onchange="changeTextColor(this.value)">
+                    <div class="draw-toolbar">
+                        <span>Kalınlık</span>
+                        <input type="range" id="penSize" min="2" max="24" value="4" oninput="changePenSize(this.value)">
+                        <button type="button" class="clear-draw-btn" onclick="clearDrawingCanvas()">Çizimi Sil</button>
+                    </div>
+                    <div id="penStatus" style="font-size:11px; color:#c71585; margin-top:6px; font-weight:700;">
+                        Mod: Yazı Kalemi (Metin yazabilirsin)
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h4>📌 Yapışkan Not (7 Renk)</h4>
+                    <div class="post-it-color-picker">
+                        <div class="post-it-dot" style="background: #fff740;" onclick="addPostIt('#fff740')"></div>
+                        <div class="post-it-dot" style="background: #ffb6c1;" onclick="addPostIt('#ffb6c1')"></div>
+                        <div class="post-it-dot" style="background: #a6c1ee;" onclick="addPostIt('#a6c1ee')"></div>
+                        <div class="post-it-dot" style="background: #98fb98;" onclick="addPostIt('#98fb98')"></div>
+                        <div class="post-it-dot" style="background: #e0c3fc;" onclick="addPostIt('#e0c3fc')"></div>
+                        <div class="post-it-dot" style="background: #ffd1dc;" onclick="addPostIt('#ffd1dc')"></div>
+                        <div class="post-it-dot" style="background: #fffdf0;" onclick="addPostIt('#fffdf0')"></div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h4>🎀 Çıkartmalar</h4>
+                    <div class="sticker-btns">
+                        <button onclick="addSticker('💖')">💖</button>
+                        <button onclick="addSticker('🌸')">🌸</button>
+                        <button onclick="addSticker('🍓')">🍓</button>
+                        <button onclick="addSticker('🎀')">🎀</button>
+                        <button onclick="addSticker('✨')">✨</button>
+                        <button onclick="addSticker('⭐')">⭐</button>
+                        <button onclick="addSticker('☕')">☕</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h4>🖼️ Polaroid Yükle</h4>
+                    <input type="file" id="imageInput" accept="image/*" onchange="uploadImage(event)">
+                </div>
+
+                <button class="btn-pink" style="width:100%; background: #5f9ea0;" onclick="window.print()">🖨️ Yazdır /
+                    PDF İndir</button>
+            </div>
+
+            <!-- DEFTER KAPSAYICISI -->
+            <div class="diary-paper-wrapper" id="paperWrapper">
+                <div class="spiral-binding">
+                    <div class="spiral-ring"></div>
+                    <div class="spiral-ring"></div>
+                    <div class="spiral-ring"></div>
+                    <div class="spiral-ring"></div>
+                    <div class="spiral-ring"></div>
+                    <div class="spiral-ring"></div>
+                    <div class="spiral-ring"></div>
+                    <div class="spiral-ring"></div>
+                </div>
+
+                <div class="diary-paper pattern-ruled" id="paper">
+                    <canvas id="drawCanvas"></canvas>
+
+                    <div class="paper-header-tools">
+                        <div id="liveDateTime">Tarih Yükleniyor...</div>
+                        <div class="mood-selector">
+                            <span onclick="setMood(this, '😊')">😊</span>
+                            <span onclick="setMood(this, '💖')">💖</span>
+                            <span onclick="setMood(this, '🌸')">🌸</span>
+                            <span onclick="setMood(this, '✨')">✨</span>
+                        </div>
+                    </div>
+
+                    <input type="text" class="diary-title-input" id="diaryTitle" placeholder="Başlık Ekle...">
+                    <textarea class="diary-textarea" id="diaryContent"
+                        placeholder="Düşüncelerini buraya yaz... 💕"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const covers = [
+            {id: 'cover1', name: 'Pembe Rüyalar', style: 'linear-gradient(135deg, #ff9a9e, #fbc2eb)'},
+            {id: 'cover2', name: 'Altın Işıltı', style: 'linear-gradient(135deg, #ff1493, #ffb6c1)'},
+            {id: 'cover3', name: 'Tatlı Lavanta', style: 'linear-gradient(135deg, #a18cd1, #fbc2eb)'},
+            {id: 'cover4', name: 'Bebek Mavisi', style: 'linear-gradient(135deg, #a6c1ee, #fbc2eb)'},
+            {id: 'cover5', name: 'Şeftali Bahçesi', style: 'linear-gradient(135deg, #ffecd2, #fcb69f)'},
+            {id: 'cover6', name: 'Mint Ferahlığı', style: 'linear-gradient(135deg, #84fab0, #8fd3f4)'}
+        ];
+
+        let selectedCover = covers[0];
+        let entries = [];
+        let currentEntryId = null;
+        let selectedMood = '';
+        let currentAppMode = 'ajanda';
+        let currentPenMode = 'normal';
+        let currentPenColor = '#c71585';
+        let currentPenSize = 4;
+        let isDrawing = false;
+        let lastDrawPoint = null;
+
+        // İnternet bağlantısı gerektirmeyen, Web Audio ile üretilen melodiler.
+        let musicContext = null;
+        let musicTimer = null;
+        let activeMelody = null;
+        let musicStep = 0;
+        let musicVolume = 0.35;
+
+        const melodyPatterns = {
+            piano: {name: 'Sakin piyano', tempo: 420, wave: 'sine', notes: [60, 64, 67, 72, 67, 64, 62, 65, 69, 74, 69, 65, 59, 62, 67, 71, 67, 62, 60, 64, 67, 72, 76, 72]},
+            lofi: {name: 'Lo-fi', tempo: 330, wave: 'triangle', notes: [60, 63, 67, 70, 67, 63, 58, 62, 65, 69, 65, 62, 55, 58, 62, 67, 62, 58, 60, 63, 67, 72, 67, 63]},
+            happy: {name: 'Neşeli melodi', tempo: 250, wave: 'triangle', notes: [72, 76, 79, 84, 81, 79, 76, 79, 74, 77, 81, 86, 83, 81, 77, 81, 72, 76, 79, 84, 88, 84, 79, 76]}
+        };
+
+        function setAmbienceVolume(value) {
+            musicVolume = Math.max(0, Math.min(1, Number(value)));
+        }
+
+        function setSoundStatus(message) {
+            const status = document.getElementById('soundStatus');
+            if (status) status.textContent = message;
+        }
+
+        function resetSoundButtons() {
+            ['btnPiano', 'btnLofi', 'btnHappy'].forEach(id => {
+                const button = document.getElementById(id);
+                if (button) button.classList.remove('playing');
+            });
+        }
+
+        function noteFrequency(note) {
+            return 440 * Math.pow(2, (note - 69) / 12);
+        }
+
+        function playNote(note, duration, wave, volume, when = 0) {
+            if (!musicContext) return;
+            const oscillator = musicContext.createOscillator();
+            const gain = musicContext.createGain();
+            oscillator.type = wave;
+            oscillator.frequency.setValueAtTime(noteFrequency(note), musicContext.currentTime + when);
+            const start = musicContext.currentTime + when;
+            const peak = Math.max(0.001, volume * musicVolume);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(peak, start + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+            oscillator.connect(gain);
+            gain.connect(musicContext.destination);
+            oscillator.start(start);
+            oscillator.stop(start + duration + 0.03);
+            oscillator.onended = () => {oscillator.disconnect(); gain.disconnect();};
+        }
+
+        function melodyTick() {
+            if (!activeMelody || !musicContext) return;
+            const pattern = melodyPatterns[activeMelody];
+            const note = pattern.notes[musicStep % pattern.notes.length];
+            playNote(note, 0.34, pattern.wave, 0.28);
+            if (musicStep % 4 === 0) {
+                const root = note - 12;
+                playNote(root, 0.75, 'sine', 0.12, 0.02);
+                playNote(root + 7, 0.65, 'sine', 0.075, 0.04);
+            }
+            musicStep++;
+        }
+
+        async function toggleAmbience(soundType) {
+            const buttonIds = {piano: 'btnPiano', lofi: 'btnLofi', happy: 'btnHappy'};
+            const selectedButton = document.getElementById(buttonIds[soundType]);
+            if (activeMelody === soundType) {
+                stopMelody();
+                setSoundStatus('Melodi durduruldu.');
+                return;
+            }
+            stopMelody(false);
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) throw new Error('Tarayıcı Web Audio desteklemiyor.');
+                if (!musicContext) musicContext = new AudioContextClass();
+                if (musicContext.state === 'suspended') await musicContext.resume();
+                activeMelody = soundType;
+                musicStep = 0;
+                melodyTick();
+                musicTimer = setInterval(melodyTick, melodyPatterns[soundType].tempo);
+                if (selectedButton) selectedButton.classList.add('playing');
+                setSoundStatus('🎶 ' + melodyPatterns[soundType].name + ' çalıyor. Durdurmak için aynı düğmeye bas.');
+            } catch (error) {
+                stopMelody();
+                setSoundStatus('Ses başlatılamadı. Tarayıcıda ses iznini kontrol edip tekrar dene.');
+                console.error('Melodi başlatılamadı:', error);
+            }
+        }
+
+        function stopMelody(clearButtons = true) {
+            if (musicTimer) clearInterval(musicTimer);
+            musicTimer = null;
+            activeMelody = null;
+            if (clearButtons) resetSoundButtons();
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && activeMelody) {
+                stopMelody();
+                setSoundStatus('Sekme arka planda olduğu için melodi durduruldu.');
+            }
+        });
+
+        /* SOL MENÜ CANLI ANİMASYON TETİKLEYİCİSİ */
+        function replayLeftPanelAnimation() {
+            const panel = document.getElementById('leftControlPanel');
+            if (!panel) return;
+            panel.style.animation = 'none';
+            panel.offsetHeight;
+            panel.style.animation = 'panelSlideBounce 0.65s cubic-bezier(0.22, 1, 0.36, 1) both, panelGlowPulse 4s ease-in-out 0.7s infinite';
+
+            panel.querySelectorAll('.control-group').forEach((grp, idx) => {
+                grp.style.animation = 'none';
+                grp.offsetHeight;
+                grp.style.animation = `groupPopIn 0.42s ease ${(idx * 0.045).toFixed(3)}s both`;
+            });
+        }
+
+        /* KALEM & ÇİZİM TUVALİ YÖNETİMİ */
+        function resizeDrawCanvas() {
+            const paper = document.getElementById('paper');
+            const canvas = document.getElementById('drawCanvas');
+            if (!paper || !canvas) return;
+            const rect = paper.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            const temp = document.createElement('canvas');
+            temp.width = canvas.width;
+            temp.height = canvas.height;
+            const tempCtx = temp.getContext('2d');
+            if (canvas.width > 0 && canvas.height > 0) {
+                tempCtx.drawImage(canvas, 0, 0);
+            }
+
+            canvas.width = Math.floor(rect.width);
+            canvas.height = Math.floor(rect.height);
+            const ctx = canvas.getContext('2d');
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if (temp.width > 0 && temp.height > 0) {
+                ctx.drawImage(temp, 0, 0);
+            }
+        }
+
+        function getCanvasPoint(e) {
+            const canvas = document.getElementById('drawCanvas');
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+            return {
+                x: ((clientX - rect.left) / rect.width) * canvas.width,
+                y: ((clientY - rect.top) / rect.height) * canvas.height
+            };
+        }
+
+        function initDrawingCanvas() {
+            const canvas = document.getElementById('drawCanvas');
+            if (!canvas) return;
+            resizeDrawCanvas();
+            window.addEventListener('resize', resizeDrawCanvas);
+
+            const startStroke = (e) => {
+                if (currentPenMode !== 'draw' && currentPenMode !== 'eraser') return;
+                e.preventDefault();
+                isDrawing = true;
+                lastDrawPoint = getCanvasPoint(e);
+            };
+
+            const moveStroke = (e) => {
+                if (!isDrawing || (currentPenMode !== 'draw' && currentPenMode !== 'eraser')) return;
+                e.preventDefault();
+                const pt = getCanvasPoint(e);
+                const ctx = canvas.getContext('2d');
+                ctx.save();
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                if (currentPenMode === 'eraser') {
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.lineWidth = Math.max(12, currentPenSize * 3);
+                    ctx.strokeStyle = 'rgba(0,0,0,1)';
+                } else {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.lineWidth = currentPenSize;
+                    ctx.strokeStyle = currentPenColor;
+                }
+
+                ctx.beginPath();
+                ctx.moveTo(lastDrawPoint.x, lastDrawPoint.y);
+                ctx.lineTo(pt.x, pt.y);
+                ctx.stroke();
+                ctx.restore();
+                lastDrawPoint = pt;
+            };
+
+            const endStroke = () => {
+                isDrawing = false;
+                lastDrawPoint = null;
+            };
+
+            canvas.addEventListener('mousedown', startStroke);
+            canvas.addEventListener('mousemove', moveStroke);
+            window.addEventListener('mouseup', endStroke);
+
+            canvas.addEventListener('touchstart', startStroke, {passive: false});
+            canvas.addEventListener('touchmove', moveStroke, {passive: false});
+            window.addEventListener('touchend', endStroke);
+        }
+
+        function clearDrawingCanvas() {
+            const canvas = document.getElementById('drawCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function changePenSize(val) {
+            currentPenSize = Math.max(1, Number(val) || 4);
+        }
+
+        /* AÇILIŞ EKRANI ETKİLEŞİMLERİ */
+        function refreshWelcomeSubtitle() {
+            const nameInput = document.getElementById('welcomeUsername');
+            const subtitle = document.getElementById('welcomeSubtitle');
+            if (!nameInput || !subtitle) return;
+
+            const name = nameInput.value.trim();
+            const modeLabels = {
+                ajanda: 'planlarını ve hedeflerini parlat',
+                not: 'fikirlerini ve notlarını panoya diz',
+                gunluk: 'duygularını ve anılarını sayfalara dök'
+            };
+            const actionText = modeLabels[currentAppMode] || 'hayallerini tasarla';
+            subtitle.textContent = name
+                ? `Hoş geldin ${name}! Bugün ${actionText} ✨`
+                : `Hayallerini, Notlarını ve Anılarını Tasarla ⭐`;
+        }
+
+        function spawnSparkleBurst(x, y) {
+            const glyphs = ['✨', '⭐', '✦', '💖', '🌸'];
+            const count = 5;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'click-burst';
+                el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
+                const dist = 42 + Math.random() * 36;
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+                el.style.setProperty('--dy', `${Math.sin(angle) * dist - 18}px`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 820);
+            }
+        }
+
+        function initWelcomeEffects() {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const welcomeCard = document.getElementById('welcomeCard');
+            const nameInput = document.getElementById('welcomeUsername');
+
+            if (nameInput) {
+                nameInput.addEventListener('input', refreshWelcomeSubtitle);
+                nameInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        startAppWithAuth();
+                    }
+                });
+            }
+
+            if (welcomeScreen) {
+                welcomeScreen.addEventListener('mousemove', (e) => {
+                    if (!welcomeCard || welcomeScreen.style.display === 'none') return;
+                    const offsetX = (e.clientX / window.innerWidth - 0.5) * -14;
+                    const offsetY = (e.clientY / window.innerHeight - 0.5) * -10;
+                    welcomeCard.style.transform = `translate(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px)`;
+                });
+
+                welcomeScreen.addEventListener('mouseleave', () => {
+                    if (welcomeCard) welcomeCard.style.transform = 'translate(0px, 0px)';
+                });
+
+                welcomeScreen.addEventListener('click', (e) => {
+                    if (e.target.closest('button, input')) return;
+                    spawnSparkleBurst(e.clientX, e.clientY);
+                });
+            }
+        }
+
+        window.onload = function () {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            renderCovers();
+            initWelcomeEffects();
+            initDrawingCanvas();
+
+            const savedUser = localStorage.getItem('pinkPlannerUser');
+            if (savedUser) {
+                document.getElementById('welcomeUsername').value = savedUser;
+                document.getElementById('username').value = savedUser;
+            }
+            refreshWelcomeSubtitle();
+
+            loadEntriesFromStorage();
+        };
+
+        function updateDateTime() {
+            const now = new Date();
+            const options = {year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'};
+            const dateStr = now.toLocaleDateString('tr-TR', options);
+            const timeStr = now.toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+            document.getElementById('liveDateTime').innerText = `📅 ${dateStr} ⏰ ${timeStr}`;
+        }
+
+        /* MODLARI TAMAMEN FARKLI TASARIMLARLA DEĞİŞTİRME */
+        function switchModeFromTop(mode) {
+            currentAppMode = mode;
+            document.querySelectorAll('.top-menu-btn').forEach(b => b.classList.remove('active-top-menu'));
+
+            const contentBox = document.getElementById('diaryContent');
+            const logo = document.getElementById('headerLogo');
+            const body = document.body;
+
+            body.classList.remove('mode-ajanda', 'mode-not', 'mode-gunluk');
+            body.classList.add(`mode-${mode}`);
+
+            if (mode === 'ajanda') {
+                document.getElementById('menuAjanda').classList.add('active-top-menu');
+                logo.innerText = '🌸 PinkPlanner Ajanda';
+                contentBox.placeholder = 'Bugünkü planlarını ve görevlerini buraya yaz... 💕';
+            } else if (mode === 'not') {
+                document.getElementById('menuNot').classList.add('active-top-menu');
+                logo.innerText = '📝 Mantar Pano Notlarım';
+                contentBox.placeholder = 'Hızlı notlarını, panoya yapıştıracaklarını buraya yaz... 📌';
+            } else if (mode === 'gunluk') {
+                document.getElementById('menuGunluk').classList.add('active-top-menu');
+                logo.innerText = '💌 Lavanta Günlük Mektubu';
+                contentBox.placeholder = 'Sevgili Günlük... Bugün hissettiğin şeyleri buraya kaleme al... ✨';
+            }
+
+            showStep(4);
+            setTimeout(resizeDrawCanvas, 120);
+        }
+
+        function getDailyQuote() {
+            const quotes = [
+                "Küçük adımlar büyük mucizeler yaratır! ✨",
+                "Bugün kendine zaman ayırmayı unutma 🌸",
+                "Hayallerin, onları yazmaya başladığında gerçekleşir! 💖",
+                "Gülümse, bugün senin günün! ⭐",
+                "Kendine nazik ol, harika gidiyorsun! 🎀"
+            ];
+            const random = quotes[Math.floor(Math.random() * quotes.length)];
+            alert(`✨ GÜNÜN İLHAM SÖZÜ:\n\n"${random}"`);
+        }
+
+        function setAppMode(mode, btn) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active-mode'));
+            btn.classList.add('active-mode');
+            currentAppMode = mode;
+            refreshWelcomeSubtitle();
+        }
+
+        function startAppWithAuth() {
+            const user = document.getElementById('welcomeUsername').value.trim() || 'Sevgili Kullanıcı';
+            document.getElementById('username').value = user;
+            localStorage.setItem('pinkPlannerUser', user);
+
+            const welcome = document.getElementById('welcome-screen');
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.visibility = 'hidden';
+                welcome.style.display = 'none';
+            }, 600);
+
+            switchModeFromTop(currentAppMode);
+            replayLeftPanelAnimation();
+            resizeDrawCanvas();
+        }
+
+        function updateLogin() {
+            const user = document.getElementById('username').value.trim() || 'Sevgili Kullanıcı';
+            localStorage.setItem('pinkPlannerUser', user);
+            alert('Kullanıcı adı güncellendi! 💕');
+        }
+
+        function showStep(stepNum) {
+            document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step-${stepNum}`).classList.add('active');
+            if (stepNum === 4) {
+                replayLeftPanelAnimation();
+                setTimeout(resizeDrawCanvas, 80);
+            }
+        }
+
+        function renderCovers() {
+            const grid = document.getElementById('coverGrid');
+            grid.innerHTML = '';
+            covers.forEach(c => {
+                const card = document.createElement('div');
+                card.className = `select-card ${c.id === selectedCover.id ? 'active-cover' : ''}`;
+                card.onclick = () => {
+                    selectedCover = c;
+                    renderCovers();
+                    showStep(3);
+                };
+                card.innerHTML = `
+                    <div class="cover-preview" style="background: ${c.style}">${c.name}</div>
+                    <h3>${c.name}</h3>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectPattern(patternClass) {
+            const paper = document.getElementById('paper');
+            paper.className = `diary-paper ${patternClass}`;
+            document.getElementById('patternSelect').value = patternClass;
+            showStep(4);
+            setTimeout(resizeDrawCanvas, 80);
+        }
+
+        function changePaperColor(color) {
+            document.getElementById('paper').style.backgroundColor = color;
+        }
+
+        function changeFont(fontFamily) {
+            document.getElementById('diaryTitle').style.fontFamily = fontFamily;
+            document.getElementById('diaryContent').style.fontFamily = fontFamily;
+        }
+
+        function setPenMode(mode, btn) {
+            currentPenMode = mode;
+            document.querySelectorAll('.pen-mode-btns button').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            const content = document.getElementById('diaryContent');
+            const canvas = document.getElementById('drawCanvas');
+            const status = document.getElementById('penStatus');
+
+            content.classList.remove('highlighter-text');
+            canvas.classList.remove('drawing-active');
+
+            if (mode === 'highlighter') {
+                content.classList.add('highlighter-text');
+                if (status) status.textContent = 'Mod: Fosforlu Yazı (Metin üzerinde vurgulu yazım)';
+            } else if (mode === 'draw') {
+                canvas.classList.add('drawing-active');
+                resizeDrawCanvas();
+                if (status) status.textContent = 'Mod: Çizim Kalemi (Sayfa üzerinde serbest çiz)';
+            } else if (mode === 'eraser') {
+                canvas.classList.add('drawing-active');
+                resizeDrawCanvas();
+                if (status) status.textContent = 'Mod: Silgi (Çizilen çizgileri silmek için sürükle)';
+            } else {
+                if (status) status.textContent = 'Mod: Yazı Kalemi (Metin yazabilirsin)';
+            }
+        }
+
+        function changeTextColor(color) {
+            currentPenColor = color;
+            document.getElementById('diaryTitle').style.color = color;
+            document.getElementById('diaryContent').style.color = color;
+        }
+
+        function setMood(el, moodStr) {
+            document.querySelectorAll('.mood-selector span').forEach(s => s.style.opacity = '0.5');
+            el.style.opacity = '1';
+            selectedMood = moodStr;
+        }
+
+        /* SÜRÜKLENEBİLİR ELEMANLAR */
+        function makeDraggable(el) {
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            el.onmousedown = (e) => {
+                if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON' || e.target.isContentEditable) return;
+                pos3 = e.clientX; pos4 = e.clientY;
+                document.onmouseup = () => {document.onmouseup = null; document.onmousemove = null;};
+                document.onmousemove = (e) => {
+                    pos1 = pos3 - e.clientX; pos2 = pos4 - e.clientY;
+                    pos3 = e.clientX; pos4 = e.clientY;
+                    el.style.top = (el.offsetTop - pos2) + "px";
+                    el.style.left = (el.offsetLeft - pos1) + "px";
+                };
+            };
+        }
+
+        function addPostIt(bgColor) {
+            const paper = document.getElementById('paper');
+            const postIt = document.createElement('div');
+            postIt.className = 'post-it-note';
+            postIt.style.backgroundColor = bgColor;
+            postIt.style.top = '100px'; postIt.style.left = '40px';
+            postIt.innerHTML = `<button class="remove-btn" onclick="this.parentElement.remove()">✕</button><div contenteditable="true">Notunuzu ekleyin...</div>`;
+            paper.appendChild(postIt);
+            makeDraggable(postIt);
+        }
+
+        function addSticker(emoji) {
+            const paper = document.getElementById('paper');
+            const sticker = document.createElement('div');
+            sticker.className = 'draggable-sticker';
+            sticker.style.top = '120px'; sticker.style.left = '80px';
+            sticker.innerHTML = `<button class="remove-btn" onclick="this.parentElement.remove()">✕</button><span>${emoji}</span>`;
+            paper.appendChild(sticker);
+            makeDraggable(sticker);
+        }
+
+        function uploadImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const paper = document.getElementById('paper');
+                const polaroid = document.createElement('div');
+                polaroid.className = 'polaroid-frame';
+                polaroid.style.top = '130px'; polaroid.style.left = '60px';
+                polaroid.innerHTML = `<button class="remove-btn" onclick="this.parentElement.remove()">✕</button><img src="${e.target.result}">`;
+                paper.appendChild(polaroid);
+                makeDraggable(polaroid);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* KAYIT VE RESİMLİ MİNİ KART LİSTELEME */
+        function saveCurrentEntry() {
+            const title = document.getElementById('diaryTitle').value.trim() || 'Başlıksız';
+            const content = document.getElementById('diaryContent').value;
+            const entryData = {
+                id: Date.now(),
+                title,
+                content,
+                mode: currentAppMode,
+                cover: selectedCover,
+                date: new Date().toLocaleDateString('tr-TR', {month: 'short', day: 'numeric'})
+            };
+
+            entries.push(entryData);
+            saveEntriesToStorage();
+            renderEntriesList();
+            alert('Sayfanız özel tasarımıyla kaydedildi! 💖');
+        }
+
+        function createNewPage() {
+            document.getElementById('diaryTitle').value = '';
+            document.getElementById('diaryContent').value = '';
+            clearDrawingCanvas();
+            document.querySelectorAll('.post-it-note, .draggable-sticker, .polaroid-frame').forEach(el => el.remove());
+        }
+
+        function renderEntriesList() {
+            const container = document.getElementById('entriesList');
+            document.getElementById('entryCount').innerText = entries.length;
+            container.innerHTML = '';
+
+            if (entries.length === 0) {
+                container.innerHTML = '<div style="font-size:11px; color:#888; text-align:center; padding:10px;">Henüz kayıtlı sayfa yok ✨</div>';
+                return;
+            }
+
+            entries.forEach(entry => {
+                const item = document.createElement('div');
+                item.className = 'entry-item-card';
+                item.onclick = () => loadEntry(entry.id);
+
+                const coverStyle = entry.cover ? entry.cover.style : 'linear-gradient(135deg, #ff9a9e, #fbc2eb)';
+                const modeIcon = entry.mode === 'not' ? '📝' : (entry.mode === 'gunluk' ? '💌' : '📖');
+
+                item.innerHTML = `
+                    <div class="entry-cover-thumb" style="background: ${coverStyle}">${modeIcon}</div>
+                    <div class="entry-info">
+                        <div class="entry-info-title">${entry.title}</div>
+                        <div class="entry-info-meta">${entry.date} • ${entry.mode.toUpperCase()}</div>
+                    </div>
+                    <button class="entry-delete-btn" onclick="deleteEntry(${entry.id}, event)">Sil</button>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function deleteEntry(id, event) {
+            event.stopPropagation();
+            if (confirm('Bu sayfayı silmek istiyor musunuz?')) {
+                entries = entries.filter(e => e.id !== id);
+                saveEntriesToStorage();
+                renderEntriesList();
+            }
+        }
+
+        function loadEntry(id) {
+            const entry = entries.find(e => e.id === id);
+            if (!entry) return;
+            document.getElementById('diaryTitle').value = entry.title;
+            document.getElementById('diaryContent').value = entry.content;
+            if (entry.cover) selectedCover = entry.cover;
+            if (entry.mode) switchModeFromTop(entry.mode);
+        }
+
+        function saveEntriesToStorage() {
+            localStorage.setItem('pinkPlannerEntries', JSON.stringify(entries));
+        }
+
+        function loadEntriesFromStorage() {
+            const data = localStorage.getItem('pinkPlannerEntries');
+            if (data) {
+                try {entries = JSON.parse(data); renderEntriesList();} catch (e) {entries = [];}
+            }
+        }
+    </script>
+</body>
+
+</html>
